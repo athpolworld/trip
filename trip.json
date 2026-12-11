@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "1.0.0",
+  "lastUpdated": "2026-12-11",
+  "trip": {
+    "name": "CHIANGDAO — SLOW DOWN",
+    "startDate": "2026-12-14",
+    "endDate": "2026-12-17",
+    "durationDays": 4,
+    "nights": 3,
+    "travellers": 3,
+    "vehicle": {
+      "model": "MG4 X Long Range",
+      "batteryCapacityKWh": 62.2
+    },
+    "origin": "Bangkok, Thailand",
+    "destination": "Chiang Dao, Chiang Mai, Thailand",
+    "route": [
+      "Bangkok",
+      "Nakhon Sawan",
+      "Phitsanulok",
+      "Chiang Mai",
+      "Chiang Dao",
+      "Chiang Mai",
+      "Lamphun",
+      "Lampang",
+      "Bangkok"
+    ],
+    "plannedBudgetTHB": 15386.74,
+    "plannedBudgetPerPersonTHB": 5128.91,
+    "budgetStatus": "planned_estimate_not_actual"
+  },
+  "days": {
+    "14": {
+      "date": "2026-12-14",
+      "title": "THE ROAD NORTH",
+      "distanceEstimateKm": 710.8,
+      "drivingTimeEstimate": "9h 14m",
+      "route": "Bangkok → Nakhon Sawan → Pasan → Phitsanulok → Chiang Mai",
+      "items": [
+        {
+          "time": "06:00",
+          "name": "Depart Bangkok",
+          "note": "Starting battery target 100%.",
+          "type": "travel"
+        },
+        {
+          "time": "Morning",
+          "name": "Breakfast · นายซุ้ยต้มเลือดหมู",
+          "note": "Breakfast stop; exact time not confirmed.",
+          "type": "food"
+        },
+        {
+          "time": "Morning",
+          "name": "พาสาน · Nakhon Sawan",
+          "note": "Visit Pasan Riverfront; planned DC charging stop.",
+          "type": "attraction"
+        },
+        {
+          "time": "After Pasan",
+          "name": "DC charging · Bangchak Cloud Village SPARK EV",
+          "note": "Charging stop; live availability and connector details are not verified.",
+          "type": "charging",
+          "verification": "unverified_live_status"
+        },
+        {
+          "time": "Afternoon",
+          "name": "วัดพระศรีรัตนมหาธาตุวรมหาวิหาร (วัดใหญ่) · Phitsanulok",
+          "note": "Visit Phra Buddha Chinnarat; charging stop planned in the area.",
+          "type": "attraction"
+        },
+        {
+          "time": "Afternoon",
+          "name": "DC charging · Bangchak Thoen Napha SPARK EV",
+          "note": "Target arrival state of charge 80–85%; live availability is not verified.",
+          "type": "charging",
+          "verification": "unverified_live_status"
+        },
+        {
+          "time": "Evening",
+          "name": "Check in · B2 Black Business & Budget Hotel",
+          "note": "Traveloka · Deluxe Triple · 3 adults · ฿903.21 · confirmed and paid · 14–15 Dec 2026 · 052 009 161.",
+          "type": "accommodation",
+          "bookingStatus": "confirmed_paid",
+          "bookingPlatform": "Traveloka"
+        }
+      ]
+    },
+    "15": {
+      "date": "2026-12-15",
+      "title": "INTO THE MOUNTAINS",
+      "distanceEstimateKm": 145.3,
+      "drivingTimeEstimate": "3h 24m",
+      "route": "Chiang Mai → Mae Rim → Mae Taeng → Chiang Dao",
+      "items": [
+        {
+          "time": "07:30",
+          "name": "Depart Chiang Mai",
+          "note": "",
+          "type": "travel"
+        },
+        {
+          "time": "08:00–08:45",
+          "name": "Breakfast · ขนมจีนป้าป้อม",
+          "note": "",
+          "type": "food"
+        },
+        {
+          "time": "09:20–10:05",
+          "name": "Wat Phra That Doi Suthep",
+          "note": "",
+          "type": "attraction"
+        },
+        {
+          "time": "10:50–11:25",
+          "name": "Wat Pa Dara Phirom",
+          "note": "",
+          "type": "attraction"
+        },
+        {
+          "time": "12:05–12:50",
+          "name": "Wat Ban Den",
+          "note": "",
+          "type": "attraction"
+        },
+        {
+          "time": "13:30–14:15",
+          "name": "TIME Chiangdao",
+          "note": "",
+          "type": "place"
+        },
+        {
+          "time": "14:20–15:00",
+          "name": "AETHER PEAK",
+          "note": "",
+          "type": "place"
+        },
+        {
+          "time": "15:20–15:55",
+          "name": "Dinner / early meal · โจ๊กนายพล-เชียงดาว",
+          "note": "",
+          "type": "food"
+        },
+        {
+          "time": "After 16:00",
+          "name": "Check in · Ban Por Piang Chiang Dao",
+          "note": "Booking.com · Triple room · 3 adults · ฿1,766.35 · confirmation received; payment pending / not yet confirmed paid · check-in 14:00–21:00; check-out 08:00–12:00 · 095 042 6145.",
+          "type": "accommodation",
+          "bookingStatus": "confirmed_payment_pending",
+          "bookingPlatform": "Booking.com",
+          "coordinates": {
+            "lat": 19.44864,
+            "lng": 98.98278
+          }
+        }
+      ]
+    },
+    "16": {
+      "date": "2026-12-16",
+      "title": "SLOW DOWN",
+      "distanceEstimateKm": 104.9,
+      "drivingTimeEstimate": "2h 09m",
+      "route": "Chiang Dao → local stops → Chiang Mai",
+      "items": [
+        {
+          "time": "07:30–08:15",
+          "name": "Breakfast and check out · Ban Por Piang",
+          "note": "",
+          "type": "food"
+        },
+        {
+          "time": "08:30–09:00",
+          "name": "Chiang Dao Tree Road",
+          "note": "",
+          "type": "attraction"
+        },
+        {
+          "time": "09:05–10:00",
+          "name": "Wat Tham Chiang Dao",
+          "note": "",
+          "type": "attraction"
+        },
+        {
+          "time": "10:15–10:50",
+          "name": "Ban Yang Pu To Hot Spring",
+          "note": "Check access before departure.",
+          "type": "attraction"
+        },
+        {
+          "time": "11:00–12:00",
+          "name": "TIME Chiangdao",
+          "note": "",
+          "type": "place"
+        },
+        {
+          "time": "12:00",
+          "name": "Depart for Chiang Mai",
+          "note": "",
+          "type": "travel"
+        },
+        {
+          "time": "14:00–15:00",
+          "name": "Estimated arrival in Chiang Mai",
+          "note": "Estimate only; depends on stops and road conditions.",
+          "type": "travel"
+        },
+        {
+          "time": "Evening · optional",
+          "name": "Wat Phra Singh",
+          "note": "Optional city stop, depending on time.",
+          "type": "attraction",
+          "optional": true
+        },
+        {
+          "time": "Evening · optional",
+          "name": "Tha Phae Gate",
+          "note": "Optional city stop, depending on time.",
+          "type": "attraction",
+          "optional": true
+        },
+        {
+          "time": "Evening",
+          "name": "Check in · BB House Chiangmai",
+          "note": "Agoda · Hai Ya area · 083 323 3557 · Google Maps: https://maps.app.goo.gl/hhADdwWVw3em7LQV8 · booking/payment status not verified in current records.",
+          "type": "accommodation",
+          "bookingStatus": "needs_verification",
+          "bookingPlatform": "Agoda",
+          "mapsUrl": "https://maps.app.goo.gl/hhADdwWVw3em7LQV8"
+        }
+      ]
+    },
+    "17": {
+      "date": "2026-12-17",
+      "title": "THE WAY HOME",
+      "distanceEstimateKm": 695.3,
+      "drivingTimeEstimate": "8h 54m",
+      "route": "Chiang Mai → Lamphun → Lampang → Bangkok",
+      "items": [
+        {
+          "time": "07:00",
+          "name": "Depart Chiang Mai",
+          "note": "",
+          "type": "travel"
+        },
+        {
+          "time": "07:10–08:30",
+          "name": "Warorot Market",
+          "note": "",
+          "type": "attraction"
+        },
+        {
+          "time": "08:30–09:15",
+          "name": "Travel to Lamphun",
+          "note": "",
+          "type": "travel"
+        },
+        {
+          "time": "09:15–10:00",
+          "name": "Wat Phra That Hariphunchai",
+          "note": "",
+          "type": "attraction"
+        },
+        {
+          "time": "En route",
+          "name": "Wat Phra That Lampang Luang",
+          "note": "Optional stop if time allows; not included in the previous route estimate.",
+          "type": "attraction",
+          "optional": true
+        },
+        {
+          "time": "After Lamphun",
+          "name": "EV charging stops on return route",
+          "note": "Potential stops require checking current charger status, connector and pricing before departure.",
+          "type": "charging",
+          "verification": "unverified_live_status"
+        },
+        {
+          "time": "Evening",
+          "name": "Arrive Bangkok",
+          "note": "Driving time and distance are estimates; allow for charging, meals, traffic and road conditions.",
+          "type": "travel"
+        }
+      ]
+    }
+  },
+  "accommodations": [
+    {
+      "name": "B2 Black Business & Budget Hotel",
+      "date": "2026-12-14/2026-12-15",
+      "platform": "Traveloka",
+      "room": "Deluxe Triple",
+      "guests": 3,
+      "priceTHB": 903.21,
+      "status": "confirmed_paid",
+      "phone": "052 009 161",
+      "address": "Chang Phueak, Mueang Chiang Mai, Chiang Mai 50300, Thailand"
+    },
+    {
+      "name": "Ban Por Piang Chiang Dao",
+      "date": "2026-12-15/2026-12-16",
+      "platform": "Booking.com",
+      "room": "Triple room",
+      "guests": 3,
+      "priceTHB": 1766.35,
+      "status": "confirmed_payment_pending",
+      "phone": "095 042 6145",
+      "address": "Choetana Road, Ban Mae Khon, Chiang Dao, Chiang Mai 50170, Thailand",
+      "coordinates": {
+        "lat": 19.44864,
+        "lng": 98.98278
+      }
+    },
+    {
+      "name": "BB House Chiangmai",
+      "date": "2026-12-16/2026-12-17",
+      "platform": "Agoda",
+      "status": "needs_verification",
+      "phone": "083 323 3557",
+      "address": "Hai Ya, Chiang Mai, Thailand",
+      "mapsUrl": "https://maps.app.goo.gl/hhADdwWVw3em7LQV8"
+    }
+  ],
+  "evEstimate": {
+    "vehicle": "MG4 X Long Range",
+    "routeDistanceKm": 1656.4,
+    "consumptionScenariosKWhPer100Km": [
+      14.7,
+      16.5,
+      18
+    ],
+    "chargingLossPercent": 7,
+    "assumedTariffTHBPerKWh": 7.9,
+    "estimatedCostTHB": [
+      1620,
+      1873,
+      2084
+    ],
+    "suggestedBudgetTHB": 2200,
+    "status": "estimate_only",
+    "note": "Actual energy use and cost depend on speed, weather, terrain, load and actual charger tariffs. Charger live availability is not verified."
+  },
+  "map": {
+    "routeAnchors": [
+      "Bangkok",
+      "Nakhon Sawan",
+      "Phitsanulok",
+      "Chiang Mai",
+      "Chiang Dao",
+      "Lamphun",
+      "Lampang"
+    ],
+    "note": "Map pins represent regional route anchors, not exact locations of every attraction or charging station. Use each stop's map link for navigation. Charger live availability is not verified."
+  },
+  "dataQuality": {
+    "confirmedFacts": [
+      "Trip dates 14–17 Dec 2026",
+      "3 travellers",
+      "B2 booking confirmed and paid",
+      "Ban Por Piang confirmation received; payment pending"
+    ],
+    "estimates": [
+      "Day route distances and driving times",
+      "Total route distance 1,656.4 km",
+      "EV energy and charging cost"
+    ],
+    "needsVerification": [
+      "BB House booking/payment status",
+      "Live EV charger availability, connector and tariff",
+      "Optional stops and actual traffic/travel times"
+    ]
+  }
+}
