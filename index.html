@@ -1697,7 +1697,7 @@ const deck=document.getElementById('retro-deck'),play=document.getElementById('r
 <script id="trip-data-refresh-20261211-script">
 (()=> {
 fetch("./trip.json").then(response=>{if(!response.ok)throw new Error("Unable to load trip.json");return response.json()}).then(data=>{
-const days=data.days;
+const days=Object.fromEntries(Object.entries(data.days).map(([day,d])=>[day,{...d,distance:d.distanceEstimateKm.toLocaleString("en-US")+" km",drive:d.drivingTimeEstimate,items:d.items.map(item=>[item.time,item.name,item.note||"",item.type==="charging"?"charge":item.type==="accommodation"?"hotel":"",item.mapsUrl||""])}]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 Object.entries(days).forEach(([day,d])=>{
  const panel=document.querySelector('.day-panel[data-panel="'+day+'"]');
