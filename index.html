@@ -1680,4 +1680,99 @@ const deck=document.getElementById('retro-deck'),play=document.getElementById('r
 #ejBody #adaptive-result .warn{color:#b42c32!important}
 #ejBody #adaptive-result>.evnew-near{background:transparent!important;border-radius:0!important;border-bottom:1px solid #cedbdb!important;padding:9px 0!important;min-height:28px!important;font-size:12px!important}
 @media(max-width:390px){#ejBody .evnew-row{grid-template-columns:18px minmax(0,1fr) 37px 10px 37px 14px!important;gap:3px!important}#ejBody .evnew-row>div b{font-size:11px!important}#ejBody .evpct,#ejBody .evtarget{font-size:11px!important}}
-</style><style id="ev-road-compact">#ejBody .adaptive-control{gap:2px!important;padding:3px 0!important}#ejBody .adaptive-control>div{gap:3px!important}#ejBody .adaptive-control button{background:transparent!important;border:0!important;box-shadow:none!important;color:#526b60!important;flex:0 0 32px!important;width:32px!important;height:36px!important;min-height:36px!important;padding:0!important;display:grid!important;place-items:center}#ejBody .adaptive-control output{font-size:16px!important}</style><style id="journey-full-bleed">@media(max-width:767px){main.wrap>#trip-dashboard{width:100vw!important;max-width:100vw!important;margin-inline:calc((100% - 100vw)/2)!important;padding:0!important;border-radius:0!important;gap:0!important}#trip-dashboard #living-journey{border-radius:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}#trip-dashboard #living-journey>svg{display:block;width:100%!important;height:auto!important;max-width:none!important}#trip-dashboard .dashboard-bottom{padding:12px 20px 20px!important;margin:0!important}#trip-dashboard #jstory{padding-inline:20px!important}}</style><style id="floating-playlist-cd">#retro-mini{overflow:visible!important;padding-left:68px!important}#retro-mini .floating-cd{position:absolute;left:9px;top:-21px;width:56px;height:56px;border-radius:50%;pointer-events:none;box-shadow:0 3px 7px #0005;background:conic-gradient(#d4ef78,#78988a,#e5ebc7,#34594b,#d4ef78);border:1px solid #d4ef78;overflow:hidden;animation:retrospin 7s linear infinite;animation-play-state:paused}#retro-mini .floating-cd.playing{animation-play-state:running}#retro-mini .floating-cd img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}#retro-mini .floating-cd img.loaded{opacity:1}#retro-mini .floating-cd:after{content:'';position:absolute;inset:43%;border-radius:50%;background:#172f26;border:2px solid #e5ebc7}#retro-mini input{z-index:2}#retro-mini .floating-cd{z-index:3;isolation:isolate}@media(prefers-reduced-motion:reduce){#retro-mini .floating-cd{animation:none}}</style><script id="floating-playlist-cd-script">(()=>{function init(){const mini=document.getElementById('retro-mini');if(!mini||mini.querySelector('.floating-cd'))return;const disc=document.createElement('span');disc.className='floating-cd';disc.setAttribute('aria-hidden','true');const img=document.createElement('img');img.alt='';disc.append(img);mini.append(disc);const label=mini.querySelector('b');if(label)label.textContent='ROADTRIP FM.';let current='',seq=0;const cache=new Map();function sync(){disc.classList.toggle('playing',!mini.hidden&&!!document.querySelector('#retro-deck.retro-playing'));const id=document.querySelector('.music-select.selected')?.dataset.playlist;if(!id||id===current)return;current=id;const n=++seq;img.classList.remove('loaded');img.removeAttribute('src');const apply=url=>{if(n!==seq||!url)return;img.onload=()=>{if(n===seq)img.classList.add('loaded')};img.onerror=()=>img.classList.remove('loaded');img.src=url};if(cache.has(id)){apply(cache.get(id));return}fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/playlist/'+id)).then(r=>{if(!r.ok)throw Error();return r.json()}).then(j=>{if(j.thumbnail_url){cache.set(id,j.thumbnail_url);apply(j.thumbnail_url)}}).catch(()=>fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('spotify:playlist:'+id)).then(r=>{if(!r.ok)throw Error();return r.json()}).then(j=>{if(j.thumbnail_url){cache.set(id,j.thumbnail_url);apply(j.thumbnail_url)}}).catch(()=>{if(n===seq)current=''}))}new MutationObserver(sync).observe(mini,{attributes:true,attributeFilter:['hidden']});const deck=document.getElementById('retro-deck');if(deck)new MutationObserver(sync).observe(deck,{attributes:true,attributeFilter:['class']});document.querySelectorAll('.music-select').forEach(b=>new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['class']}));sync()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script></body></html>
+</style><style id="ev-road-compact">#ejBody .adaptive-control{gap:2px!important;padding:3px 0!important}#ejBody .adaptive-control>div{gap:3px!important}#ejBody .adaptive-control button{background:transparent!important;border:0!important;box-shadow:none!important;color:#526b60!important;flex:0 0 32px!important;width:32px!important;height:36px!important;min-height:36px!important;padding:0!important;display:grid!important;place-items:center}#ejBody .adaptive-control output{font-size:16px!important}</style><style id="journey-full-bleed">@media(max-width:767px){main.wrap>#trip-dashboard{width:100vw!important;max-width:100vw!important;margin-inline:calc((100% - 100vw)/2)!important;padding:0!important;border-radius:0!important;gap:0!important}#trip-dashboard #living-journey{border-radius:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}#trip-dashboard #living-journey>svg{display:block;width:100%!important;height:auto!important;max-width:none!important}#trip-dashboard .dashboard-bottom{padding:12px 20px 20px!important;margin:0!important}#trip-dashboard #jstory{padding-inline:20px!important}}</style><style id="floating-playlist-cd">#retro-mini{overflow:visible!important;padding-left:68px!important}#retro-mini .floating-cd{position:absolute;left:9px;top:-21px;width:56px;height:56px;border-radius:50%;pointer-events:none;box-shadow:0 3px 7px #0005;background:conic-gradient(#d4ef78,#78988a,#e5ebc7,#34594b,#d4ef78);border:1px solid #d4ef78;overflow:hidden;animation:retrospin 7s linear infinite;animation-play-state:paused}#retro-mini .floating-cd.playing{animation-play-state:running}#retro-mini .floating-cd img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}#retro-mini .floating-cd img.loaded{opacity:1}#retro-mini .floating-cd:after{content:'';position:absolute;inset:43%;border-radius:50%;background:#172f26;border:2px solid #e5ebc7}#retro-mini input{z-index:2}#retro-mini .floating-cd{z-index:3;isolation:isolate}@media(prefers-reduced-motion:reduce){#retro-mini .floating-cd{animation:none}}</style><script id="floating-playlist-cd-script">(()=>{function init(){const mini=document.getElementById('retro-mini');if(!mini||mini.querySelector('.floating-cd'))return;const disc=document.createElement('span');disc.className='floating-cd';disc.setAttribute('aria-hidden','true');const img=document.createElement('img');img.alt='';disc.append(img);mini.append(disc);const label=mini.querySelector('b');if(label)label.textContent='ROADTRIP FM.';let current='',seq=0;const cache=new Map();function sync(){disc.classList.toggle('playing',!mini.hidden&&!!document.querySelector('#retro-deck.retro-playing'));const id=document.querySelector('.music-select.selected')?.dataset.playlist;if(!id||id===current)return;current=id;const n=++seq;img.classList.remove('loaded');img.removeAttribute('src');const apply=url=>{if(n!==seq||!url)return;img.onload=()=>{if(n===seq)img.classList.add('loaded')};img.onerror=()=>img.classList.remove('loaded');img.src=url};if(cache.has(id)){apply(cache.get(id));return}fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/playlist/'+id)).then(r=>{if(!r.ok)throw Error();return r.json()}).then(j=>{if(j.thumbnail_url){cache.set(id,j.thumbnail_url);apply(j.thumbnail_url)}}).catch(()=>fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('spotify:playlist:'+id)).then(r=>{if(!r.ok)throw Error();return r.json()}).then(j=>{if(j.thumbnail_url){cache.set(id,j.thumbnail_url);apply(j.thumbnail_url)}}).catch(()=>{if(n===seq)current=''}))}new MutationObserver(sync).observe(mini,{attributes:true,attributeFilter:['hidden']});const deck=document.getElementById('retro-deck');if(deck)new MutationObserver(sync).observe(deck,{attributes:true,attributeFilter:['class']});document.querySelectorAll('.music-select').forEach(b=>new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['class']}));sync()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>
+<style id="trip-data-refresh-20261211">
+.trip-updated-day{display:grid;gap:8px;margin:12px 0 18px}
+.trip-updated-summary{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 4px}
+.trip-updated-summary span{background:#fff;border:1px solid #dfe5df;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:800;color:#355247}
+.trip-updated-stop{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:1px solid #e2e6e1;border-radius:14px;padding:11px}
+.trip-updated-time{font-size:10px;font-weight:800;color:#b87555;letter-spacing:.02em;padding-top:3px}
+.trip-updated-stop strong{display:block;font-size:13px;line-height:1.35;color:#263f38}
+.trip-updated-stop small{display:block;color:#74817a;font-size:11px;line-height:1.45;margin-top:3px}
+.trip-updated-stop a{display:inline-block;color:#bd704e;font-size:10px;font-weight:800;margin-top:5px}
+.trip-updated-stop.charge{background:#eff6f0;border-color:#d7e7da}
+.trip-updated-stop.hotel{background:#fff8ed;border-color:#f0dfc9}
+.trip-updated-note{font-size:10px;color:#8a6a50;line-height:1.5;margin:3px 2px}
+</style>
+<script id="trip-data-refresh-20261211-script">
+(()=> {
+const days = {
+"14": {
+title:"THE ROAD NORTH", distance:"710.8 km", drive:"9h 14m",
+route:"Bangkok → Nakhon Sawan → Pasan → SPARK EV charging → Chiang Mai",
+items:[
+["06:00","Depart Bangkok","Starting battery target 100%."],
+["Morning","Breakfast · นายซุ้ยต้มเลือดหมู","Breakfast stop; exact time not specified."],
+["Morning","พาสาน · Nakhon Sawan","Visit Pasan Riverfront."],
+["After Pasan","DC charging · Bangchak Cloud Village SPARK EV","Charging stop; live availability and connector details not verified.","charge"],
+["Afternoon","DC charging · Bangchak Thoen Napha SPARK EV","Target arrival state of charge 80–85%; live availability not verified.","charge"],
+["Evening","Arrive Chiang Mai · Check in","B2 Black Business & Budget Hotel is the previously reported booking. Notion data also lists KM HOTEL CHIANG MAI for this night; verify which booking is active.","hotel"]
+]},
+"15": {
+title:"INTO THE MOUNTAINS", distance:"145.3 km", drive:"3h 24m",
+route:"Chiang Mai → Mae Rim → Mae Taeng → Chiang Dao",
+items:[
+["07:30","Depart Chiang Mai",""],
+["08:00–08:45","Breakfast · ขนมจีนป้าป้อม",""],
+["09:20–10:05","Wat Phra That Doi Suthep",""],
+["10:50–11:25","Wat Pa Dara Phirom",""],
+["12:05–12:50","Wat Ban Den",""],
+["13:30–14:15","TIME Chiangdao",""],
+["14:20–15:00","AETHER PEAK",""],
+["15:20–15:55","Dinner / early meal · โจ๊กนายพล-เชียงดาว",""],
+["16:15","Check in · บ้านพอเพียงเชียงดาว (Ban Por Piang Chiang Dao)","Triple Room · 3 guests · ฿1,766.35 · Confirmation received; payment status needs verification. Check-in 14:00–21:00; check-out 08:00–12:00. Notion data also lists The TALE ChiangDao for this night; verify the active booking.","hotel"]
+]},
+"16": {
+title:"SLOW DOWN", distance:"104.9 km", drive:"2h 09m",
+route:"Chiang Dao → local stops → Chiang Mai",
+items:[
+["07:30–08:15","Breakfast and check out · Ban Por Piang",""],
+["08:30–09:00","Chiang Dao Tree Road",""],
+["09:05–10:00","Wat Tham Chiang Dao",""],
+["10:15–10:50","โป่งน้ำร้อนบ้านยางปู่โต๊ะ (Ban Yang Pu To Hot Spring)","Included in the route distance; access should be checked before departure."],
+["11:00–12:00","TIME Chiangdao",""],
+["12:00","Depart for Chiang Mai",""],
+["14:00–15:00","Estimated arrival in Chiang Mai",""],
+["Evening","Optional · Wat Phra Singh and Tha Phae Gate","Optional city stops, depending on time and energy."],
+["Evening","Check in · BB House Chiangmai","Agoda · Hai Ya area · 083 323 3557. Google Maps link retained. Status needs verification; Notion data says BB House Chiangmai was cancelled and lists KM HOTEL CHIANG MAI for this night. Verify the active booking.","hotel","https://maps.app.goo.gl/hhADdwWVw3em7LQV8"]
+]},
+"17": {
+title:"THE WAY HOME", distance:"695.3 km", drive:"8h 54m",
+route:"Chiang Mai → Warorot Market → Lamphun → EV charging stops → Bangkok",
+items:[
+["07:00","Depart Chiang Mai",""],
+["07:10–08:30","Warorot Market",""],
+["08:30–09:15","Travel to Lamphun",""],
+["09:15–10:00","Wat Phra That Hariphunchai","Wat Phra That Lampang Luang is not included in this route."],
+["After 10:00","EV charging · PT Tak EleX by EGAT","Tak · CCS2 · reported 125 kW / 2 heads. Verify specifications and live availability.","charge"],
+["En route","EV charging · PT Khlong Khlung 4 EleX by EGAT","Kamphaeng Phet · CCS2 · reported 125 kW / 2 heads. Verify specifications and live availability.","charge"],
+["En route","EV charging · EA Anywhere Inburi","Sing Buri · reported 150/75 kW. Verify charger specifications and live availability.","charge"],
+["Evening","Arrive Bangkok","Driving time and distance are estimates; allow for charging, meals, traffic and road conditions."]
+]}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+Object.entries(days).forEach(([day,d])=>{
+ const panel=document.querySelector('.day-panel[data-panel="'+day+'"]');
+ if(!panel)return;
+ const chapter=panel.querySelector('.chapter');
+ if(chapter){
+   const h=chapter.querySelector('h3'); if(h)h.textContent=d.title;
+   const p=chapter.querySelector('p'); if(p)p.textContent=d.route;
+ }
+ const old=panel.querySelector('.road');
+ if(!old)return;
+ const summary='<div class="trip-updated-summary"><span>'+esc(d.distance)+'</span><span>Estimated driving · '+esc(d.drive)+'</span></div>';
+ const cards=d.items.map((it,i)=>{
+   const cls=it[3]||"";
+   const link=it[4]?'<a href="'+esc(it[4])+'" target="_blank" rel="noopener noreferrer">OPEN GOOGLE MAPS ↗</a>':"";
+   return '<div class="trip-updated-stop '+esc(cls)+'"><span class="trip-updated-time">'+esc(it[0])+'</span><div><strong>'+esc(it[1])+'</strong>'+(it[2]?'<small>'+esc(it[2])+'</small>':"")+link+'</div></div>';
+ }).join("");
+ old.className="trip-updated-day";
+ old.innerHTML=summary+cards;
+});
+const statNodes=[...document.querySelectorAll('.stat b, .count b')];
+document.querySelectorAll('[data-trip-distance]').forEach(n=>n.textContent="1,656.4 km");
+document.documentElement.dataset.tripContentVersion="2026-12-11";
+})();
+</script>
+</body></html>
