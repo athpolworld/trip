@@ -1829,4 +1829,46 @@ if(panel){
 }
 })();
 </script>
+
+<style id="trip-overview-refresh-20261211">
+.trip-data-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 4px}
+.trip-data-strip>div{padding:10px 8px;border:1px solid rgba(255,255,255,.17);border-radius:12px;background:rgba(255,255,255,.07);min-width:0}
+.trip-data-strip b{display:block;font-size:clamp(15px,4.5vw,21px);line-height:1.15;color:#fff4df}
+.trip-data-strip small{display:block;font-size:9px;letter-spacing:.06em;color:#c9d8d4;margin-top:4px}
+.trip-energy-estimate{display:grid;gap:9px;margin:12px 0;padding:13px;background:#f6f3eb;border:1px solid #e4dfd2;border-radius:15px;color:#304b48}
+.trip-energy-estimate h4{margin:0;font-size:13px}
+.trip-energy-estimate p{margin:0;font-size:11px;line-height:1.5;color:#6c7a73}
+.trip-energy-scenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.trip-energy-scenarios>div{background:#fff;border:1px solid #e6e3d9;border-radius:10px;padding:9px 7px;min-width:0}
+.trip-energy-scenarios b{display:block;font-size:16px;color:#244d42}
+.trip-energy-scenarios small{display:block;font-size:9px;color:#7d8981;line-height:1.35}
+@media(max-width:360px){.trip-data-strip{gap:5px}.trip-data-strip>div{padding:8px 6px}.trip-energy-scenarios{gap:5px}.trip-energy-scenarios>div{padding:8px 5px}}
+</style>
+<script id="trip-full-refresh-20261211">
+(()=>{
+const dashboard=document.querySelector('#trip-dashboard .dashboard-compact-heading');
+if(dashboard&&!dashboard.querySelector('.trip-data-strip')){
+ const facts=document.createElement('div');facts.className='trip-data-strip';
+ facts.innerHTML='<div><b>1,656.4</b><small>TOTAL KM</small></div><div><b>4D / 3N</b><small>14–17 DEC 2026</small></div><div><b>3</b><small>TRAVELLERS</small></div>';
+ dashboard.append(facts);
+}
+const ev=document.querySelector('#energyJournal .ej-note');
+if(ev){
+ ev.textContent='MG4 X Long Range · 62.2 kWh · Trip 1,656.4 km · 15% target reserve · 7% charging loss assumption';
+ let block=document.getElementById('trip-energy-estimates');
+ if(!block){
+  block=document.createElement('div');block.id='trip-energy-estimates';block.className='trip-energy-estimate';
+  block.innerHTML='<h4>TRIP ENERGY ESTIMATE</h4><p>Estimated purchased energy and cost for the full route. Actual use depends on speed, weather, terrain, load and charger tariffs.</p><div class="trip-energy-scenarios"><div><small>EFFICIENT · 14.7 kWh/100 km</small><b>฿1,620</b><small>~205 kWh purchased</small></div><div><small>MODERATE · 16.5 kWh/100 km</small><b>฿1,873</b><small>~237 kWh purchased</small></div><div><small>HIGH · 18 kWh/100 km</small><b>฿2,084</b><small>~264 kWh purchased</small></div></div><p><strong>Suggested charging budget: ฿2,200</strong> · Assumed tariff ฿7.90/kWh.</p>';
+  ev.insertAdjacentElement('afterend',block);
+ }
+}
+const mapnote=document.querySelector('#map .mapnote');
+if(mapnote)mapnote.textContent='Map pins show regional route anchors, not the exact location of every attraction or charging unit. Use each stop’s Google Maps link for turn-by-turn navigation. Charger availability is not live verified.';
+const maplink=document.querySelector('#map .map-toolrow a');
+if(maplink)maplink.href='https://www.google.com/maps/dir/?api=1&origin=Bangkok%2C%20Thailand&destination=Bangkok%2C%20Thailand&waypoints=Nakhon%20Sawan%2C%20Thailand%7CChiang%20Mai%2C%20Thailand%7CChiang%20Dao%2C%20Thailand%7CLamphun%2C%20Thailand&travelmode=driving';
+const foodIntro=document.querySelector('#eats .sect-intro');
+if(foodIntro)foodIntro.textContent='Local food and coffee stops along the updated route. Tap any place to open Maps.';
+document.documentElement.dataset.tripContentVersion='2026-12-11-full';
+})();
+</script>
 </body></html>
