@@ -1775,4 +1775,58 @@ document.querySelectorAll('[data-trip-distance]').forEach(n=>n.textContent="1,65
 document.documentElement.dataset.tripContentVersion="2026-12-11";
 })();
 </script>
+
+<style id="timeline-icons-and-options-20261211">
+.trip-updated-day{gap:8px}
+.trip-updated-stop{grid-template-columns:42px minmax(0,1fr);align-items:center}
+.trip-updated-time{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;padding:0;background:#fff1e3;color:#b87555}
+.trip-updated-time svg{width:22px;height:22px;display:block}
+.trip-updated-stop.charge .trip-updated-time{background:#dceee2;color:#39745a}
+.trip-updated-stop.hotel .trip-updated-time{background:#f7e8d7;color:#9c6746}
+.trip-option-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.trip-option-pair .trip-updated-stop{grid-template-columns:1fr;align-content:start;min-width:0;min-height:112px;padding:11px}
+.trip-option-pair .trip-updated-time{width:34px;height:34px}
+.trip-option-pair .trip-updated-stop strong{font-size:12px}
+.trip-option-pair .trip-updated-stop small{font-size:10px}
+@media(max-width:360px){.trip-option-pair{gap:6px}.trip-option-pair .trip-updated-stop{padding:8px}.trip-option-pair .trip-updated-stop strong{font-size:11px}}
+</style>
+<script id="timeline-icons-and-options-20261211-script">
+(()=>{
+const icons={
+morning:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 2v3M4.2 7.2l2.1 2.1M19.8 7.2l-2.1 2.1"/></svg>',
+noon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>',
+afternoon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 3v3M5 7l2 2m12-2-2 2"/></svg>',
+evening:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>'
+};
+function period(label){
+ const t=label.toLowerCase();
+ const m=t.match(/(\d{1,2}):(\d{2})/);
+ if(t.includes('morning'))return 'morning';
+ if(t.includes('evening')||t.includes('night'))return 'evening';
+ if(t.includes('afternoon')||t.includes('after pasan'))return 'afternoon';
+ if(m){const h=Number(m[1]);if(h<10)return 'morning';if(h<13)return 'noon';if(h<17)return 'afternoon';return 'evening'}
+ return 'noon';
+}
+document.querySelectorAll('.trip-updated-time').forEach(el=>{
+ const p=period(el.textContent||'');
+ el.innerHTML=icons[p];
+ el.setAttribute('aria-label',p);
+ el.setAttribute('title',p.charAt(0).toUpperCase()+p.slice(1));
+});
+const panel=document.querySelector('.day-panel[data-panel="16"]');
+if(panel){
+ const target=[...panel.querySelectorAll('.trip-updated-stop')].find(el=>(el.querySelector('strong')?.textContent||'').includes('Wat Phra Singh and Tha Phae Gate'));
+ if(target){
+  const pair=document.createElement('div');pair.className='trip-option-pair';pair.setAttribute('aria-label','Two optional city stops');
+  const make=(name,query)=>{
+   const card=document.createElement('div');card.className='trip-updated-stop';
+   card.innerHTML='<span class="trip-updated-time" title="Evening">'+icons.evening+'</span><div><strong>'+name+'</strong><small>Optional · Depending on time</small><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query)+'" target="_blank" rel="noopener noreferrer">OPEN MAP ↗</a></div>';
+   return card;
+  };
+  pair.append(make('Wat Phra Singh','Wat Phra Singh Chiang Mai'),make('Tha Phae Gate','Tha Phae Gate Chiang Mai'));
+  target.replaceWith(pair);
+ }
+}
+})();
+</script>
 </body></html>
