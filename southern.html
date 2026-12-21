@@ -25,12 +25,77 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fffdf2ed;border-top:1px solid var(--ink);backdrop-filter:blur(14px);padding:9px 15px calc(9px + env(safe-area-inset-bottom));z-index:9;display:flex;justify-content:center;gap:10px}.bottom a{font:700 10px 'Space Grotesk';letter-spacing:.08em;padding:10px 15px;border:1px solid var(--ink);background:var(--yellow)}.bottom a:first-child{background:var(--teal);color:white}
 @media(max-width:760px){.shell{padding:0 14px 100px}.top{height:58px}.hero{grid-template-columns:1fr;gap:12px;padding-top:15px}.hero-copy{min-height:365px;padding:29px 23px}.hero-art{min-height:270px}.hero h1{font-size:clamp(58px,16vw,88px)}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:24px}.days-grid{grid-template-columns:1fr;gap:16px}.section-title{margin:38px 0 17px;display:block}.side-note{text-align:left;margin-top:12px}.dayhead{grid-template-columns:70px 1fr;padding:17px 14px}.num{font-size:52px}.stops{padding:12px 14px 4px}.dayfoot{padding:10px 14px 16px}.footer{font-size:8px}}
 @media(min-width:761px){.day:nth-child(4n+2),.day:nth-child(4n+4){transform:translateY(20px)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* SOUTHERN EMBROIDERY ART DIRECTION */
+:root{--paper:#fff6e9;--ink:#38245e;--teal:#078b78;--orange:#f06a43;--yellow:#ffd43b;--pink:#ef4bbd;--blue:#35a9c7;--green:#36a66c;--purple:#7650a8;--white:#fffdf7}
+body:before{opacity:.22;background-image:radial-gradient(#7650a8 1px,transparent 1px),linear-gradient(45deg,transparent 47%,#ef4bbd18 48% 52%,transparent 53%);background-size:9px 9px,24px 24px}
+.brandmark{background:var(--pink);clip-path:polygon(50% 0,62% 32%,100% 32%,70% 55%,82% 100%,50% 73%,18% 100%,30% 55%,0 32%,38% 32%)}
+.hero-copy{background:var(--pink);border:2px solid var(--ink);outline:2px dashed var(--yellow);outline-offset:-10px}
+.hero-copy:before,.hero-copy:after{width:110px;height:110px;border:10px dashed var(--yellow);border-radius:0;transform:rotate(45deg);opacity:.9}
+.hero-copy:before{right:-58px;top:-60px}.hero-copy:after{left:-72px;bottom:-72px;border-color:var(--teal)}
+.hero h1 em{color:var(--yellow);text-shadow:2px 2px 0 var(--ink)}
+.thai-title{color:var(--ink)}
+.pill{background:var(--paper);border:1px dashed var(--ink)}
+.hero-art{border:3px solid var(--ink);outline:5px solid var(--yellow);outline-offset:-11px;background:var(--teal)}
+.hero-art:after{content:"";position:absolute;inset:12px;border:2px dashed var(--yellow);pointer-events:none}
+.art-label{background:var(--yellow);border:1px dashed var(--ink);color:var(--ink)}
+.pattern-strip{height:34px;background:
+repeating-linear-gradient(45deg,transparent 0 8px,var(--pink) 8px 13px,transparent 13px 21px),
+repeating-linear-gradient(-45deg,var(--teal) 0 7px,var(--yellow) 7px 13px,var(--orange) 13px 19px);border:2px dashed var(--ink);clip-path:none}
+.stat{border:1px dashed var(--ink);box-shadow:4px 4px 0 var(--pink)}
+.stat b{color:var(--purple)}
+.switch a{border:1px dashed var(--ink)}
+.switch a.active{background:var(--pink);color:var(--ink);box-shadow:3px 3px 0 var(--yellow)}
+.day{border:2px solid var(--ink);box-shadow:5px 5px 0 var(--pink)}
+.day:nth-child(3n+2){box-shadow:5px 5px 0 var(--teal)}.day:nth-child(3n){box-shadow:5px 5px 0 var(--yellow)}
+.dayhead{background:#ffd7ed;border-bottom:2px dashed var(--ink)}
+.day:nth-child(3n+2) .dayhead{background:#bde9db}.day:nth-child(3n) .dayhead{background:#fff0a9}
+.dayhead:after{content:"✳  ◆  ✳";position:absolute;right:13px;bottom:8px;color:var(--purple);font:700 12px 'Space Grotesk';letter-spacing:3px;opacity:.85}
+.num{color:var(--pink);text-shadow:2px 2px 0 var(--yellow)}
+.daytag{background:var(--paper);border:1px dashed var(--ink)}
+.pin{background:var(--purple);border-radius:0;transform:rotate(45deg);font-size:9px;color:white}
+.pin{position:relative}.pin{isolation:isolate}.pin:before{content:"";position:absolute;inset:4px;border:1px dashed var(--yellow);z-index:-1}
+.stop{border-bottom:1px dashed #b8a5c9}
+.maplink{background:var(--teal);border:1px dashed var(--ink);box-shadow:3px 3px 0 var(--pink)}
+.note{background:#fce0ef;border-left:7px solid var(--pink)}
+.footer{border-top:2px dashed var(--ink)}
+.bottom{border-top:2px dashed var(--ink)}
+.bottom a{background:var(--yellow);border:1px dashed var(--ink)}.bottom a:first-child{background:var(--teal);color:white}
+@media(max-width:760px){.hero-copy{min-height:365px}.hero-art{min-height:290px}}
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><i class="brandmark"></i><span>ATHPOL / TRIP</span></div><span>FIELD JOURNAL · 02</span><a class="back" href="./index.html">CHIANGDAO ↗</a></header>
 <section class="hero">
 <div class="hero-copy"><div class="eyebrow">SOUTHERN THAILAND · EV ROAD TRIP 2027</div><h1>SOUTHERN<em>— SLOW DOWN.</em></h1><p class="thai-title">เที่ยวใต้</p><p class="intro">A long way south, with room to stop. A self-drive journey across the Andaman coast and back through the Gulf of Thailand.</p><div class="hero-stats"><span class="pill">ROAD TRIP</span><span class="pill">MG4 X LONG RANGE</span><span class="pill">BANGKOK ROUND TRIP</span></div></div>
-<div class="hero-art"><svg viewBox="0 0 700 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of Southern Thailand: sea, limestone cliffs, longtail boat and tropical sun"><rect width="700" height="700" fill="#278cc0"/><circle cx="520" cy="145" r="100" fill="#f4c342"/><path d="M0 350L75 260 125 280 205 110 270 210 335 70 405 235 470 155 535 290 610 210 700 305V700H0Z" fill="#329b70"/><path d="M0 390L90 300 145 330 215 170 275 265 350 120 420 300 490 220 555 345 620 275 700 360V700H0Z" fill="#087f79"/><path d="M0 410Q120 380 230 420T470 420T700 405V700H0Z" fill="#087f9b"/><path d="M0 500Q110 470 220 510T440 510T700 490" fill="none" stroke="#fff8e7" stroke-width="10"/><path d="M0 565Q110 535 220 575T440 575T700 555" fill="none" stroke="#f4c342" stroke-width="7"/><path d="M120 400Q180 355 245 390L305 430 260 445 165 438Z" fill="#f26b38" stroke="#123f3c" stroke-width="8"/><path d="M180 370L215 305 240 380Z" fill="#fff8e7" stroke="#123f3c" stroke-width="6"/><path d="M215 305L215 390" stroke="#123f3c" stroke-width="6"/><path d="M560 490Q610 450 650 485" fill="none" stroke="#f4c342" stroke-width="14"/><path d="M600 495Q600 430 635 390M600 455Q560 425 540 390M610 445Q650 425 670 395" fill="none" stroke="#123f3c" stroke-width="13" stroke-linecap="round"/><g fill="#ef8ca4"><circle cx="75" cy="130" r="28"/><circle cx="115" cy="130" r="28"/><circle cx="95" cy="95" r="28"/><circle cx="95" cy="165" r="28"/></g><circle cx="95" cy="130" r="13" fill="#f4c342"/><g fill="#fff8e7" opacity=".85"><path d="M30 610h100v12H30zM520 620h120v12H520zM400 660h85v9h-85z"/></g><g fill="#f26b38"><path d="M30 40h85v18H30zM585 40h85v18h-85z"/></g></svg><div class="art-label">SOUTHERN STORIES · 2027</div></div>
+<div class="hero-art"><svg viewBox="0 0 700 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Southern Thai inspired embroidery motif with Nora beadwork geometry, flowers and diamond stitches">
+<defs>
+ <pattern id="stitch" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M2 12L12 2L22 12L12 22Z" fill="none" stroke="#ffd43b" stroke-width="3" stroke-dasharray="3 3"/></pattern>
+ <pattern id="diamonds" width="88" height="88" patternUnits="userSpaceOnUse"><path d="M44 4L84 44L44 84L4 44Z" fill="none" stroke="#fff6e9" stroke-width="5"/><path d="M44 19L69 44L44 69L19 44Z" fill="#ef4bbd" stroke="#ffd43b" stroke-width="4"/><circle cx="44" cy="44" r="8" fill="#ffd43b"/></pattern>
+</defs>
+<rect width="700" height="700" fill="#078b78"/>
+<rect x="22" y="22" width="656" height="656" fill="url(#diamonds)" opacity=".75"/>
+<rect x="42" y="42" width="616" height="616" fill="none" stroke="#ffd43b" stroke-width="8" stroke-dasharray="4 13"/>
+<g transform="translate(350 350)">
+ <path d="M0 -275L72 -160L190 -190L160 -72L275 0L160 72L190 190L72 160L0 275L-72 160L-190 190L-160 72L-275 0L-160 -72L-190 -190L-72 -160Z" fill="#7650a8" stroke="#ffd43b" stroke-width="9"/>
+ <path d="M0 -218L54 -126L145 -145L126 -54L218 0L126 54L145 145L54 126L0 218L-54 126L-145 145L-126 54L-218 0L-126 -54L-145 -145L-54 -126Z" fill="#ef4bbd" stroke="#fff6e9" stroke-width="7" stroke-dasharray="9 8"/>
+ <path d="M0 -150C48 -108 108 -48 150 0C108 48 48 108 0 150C-48 108 -108 48 -150 0C-108 -48 -48 -108 0 -150Z" fill="#ffd43b" stroke="#38245e" stroke-width="8"/>
+ <path d="M0 -112L28 -28L112 0L28 28L0 112L-28 28L-112 0L-28 -28Z" fill="#078b78" stroke="#fff6e9" stroke-width="7"/>
+ <g fill="#f06a43" stroke="#38245e" stroke-width="6">
+  <path d="M0 -88C-42 -125 -72 -80 -30 -45C-72 -10 -42 35 0 0C42 35 72 -10 30 -45C72 -80 42 -125 0 -88Z"/>
+  <path d="M0 88C-42 125 -72 80 -30 45C-72 10 -42 -35 0 0C42 -35 72 10 30 45C72 80 42 125 0 88Z"/>
+ </g>
+ <circle r="24" fill="#ffd43b" stroke="#38245e" stroke-width="7"/>
+ <g fill="#35a9c7" stroke="#fff6e9" stroke-width="5">
+  <circle cx="0" cy="-185" r="15"/><circle cx="185" cy="0" r="15"/><circle cx="0" cy="185" r="15"/><circle cx="-185" cy="0" r="15"/>
+  <circle cx="131" cy="-131" r="12"/><circle cx="131" cy="131" r="12"/><circle cx="-131" cy="131" r="12"/><circle cx="-131" cy="-131" r="12"/>
+ </g>
+</g>
+<g fill="#ffd43b" stroke="#38245e" stroke-width="5">
+ <path d="M90 95L120 45L150 95L120 145Z"/><path d="M610 95L580 45L550 95L580 145Z"/>
+ <path d="M90 605L120 555L150 605L120 655Z"/><path d="M610 605L580 555L550 605L580 655Z"/>
+</g>
+<g fill="none" stroke="#fff6e9" stroke-width="5" stroke-dasharray="3 9"><path d="M80 175Q150 220 80 265M620 175Q550 220 620 265M80 435Q150 480 80 525M620 435Q550 480 620 525"/></g>
+</svg><div class="art-label">SOUTHERN EMBROIDERY · 2027</div></div>
 </section>
 <div class="pattern-strip"></div>
 <div class="stats"><div class="stat"><b>08</b><span>DAYS ON THE ROAD</span></div><div class="stat"><b>07</b><span>NIGHTS AWAY</span></div><div class="stat"><b>MG4</b><span>X LONG RANGE · EV</span></div></div>
